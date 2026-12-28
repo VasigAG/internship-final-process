@@ -1,0 +1,23 @@
+Element 384: Linear hexahedron, type COH3D8
+   Nodal connectivity: 8, 193, 2771, 248, 13, 363, 3475, 484
+
+Element 336: Linear hexahedron, type COH3D8
+   Nodal connectivity: 248, 2771, 2724, 249, 484, 3475, 3428, 483
+
+Element 288: Linear hexahedron, type COH3D8
+   Nodal connectivity: 249, 2724, 2677, 250, 483, 3428, 3381, 482
+
+Element 240: Linear hexahedron, type COH3D8
+   Nodal connectivity: 250, 2677, 2630, 251, 482, 3381, 3334, 481
+
+Element 192: Linear hexahedron, type COH3D8
+   Nodal connectivity: 251, 2630, 2583, 252, 481, 3334, 3287, 480
+
+Element 144: Linear hexahedron, type COH3D8
+   Nodal connectivity: 252, 2583, 2536, 253, 480, 3287, 3240, 479
+
+Element 96: Linear hexahedron, type COH3D8
+   Nodal connectivity: 253, 2536, 2489, 254, 479, 3240, 3193, 478
+
+Element 48: Linear hexahedron, type COH3D8
+   Nodal connectivity: 254, 2489, 53, 1, 478, 3193, 315, 10

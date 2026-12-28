@@ -1,0 +1,21 @@
+Coordinates of node 1 :-2.5,36.782712,-2.
+Coordinates of node 8 :-2.5,36.782712,0.
+Coordinates of node 10 :-2.5,36.783712,-2.
+Coordinates of node 13 :-2.5,36.783712,0.
+Coordinates of node 248 :-2.5,36.782712,-250.E-03
+Coordinates of node 249 :-2.5,36.782712,-500.E-03
+Coordinates of node 250 :-2.5,36.782712,-750.E-03
+Coordinates of node 251 :-2.5,36.782712,-1.
+Coordinates of node 252 :-2.5,36.782712,-1.25
+Coordinates of node 253 :-2.5,36.782712,-1.5
+Coordinates of node 254 :-2.5,36.782712,-1.75
+Coordinates of node 478 :-2.5,36.783712,-1.75
+Coordinates of node 479 :-2.5,36.783712,-1.5
+Coordinates of node 480 :-2.5,36.783712,-1.25
+Coordinates of node 481 :-2.5,36.783712,-1.
+Coordinates of node 482 :-2.5,36.783712,-750.E-03
+Coordinates of node 483 :-2.5,36.783712,-500.E-03
+Coordinates of node 484 :-2.5,36.783712,-250.E-03
+
+new nodes:
+148180 start from

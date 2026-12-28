@@ -8,7 +8,6 @@ __pycache__/
 *.out
 *.synctex.gz
 *.toc
-*.inp
 *.odb
 *.sta
 *.dat

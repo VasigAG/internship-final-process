@@ -31,6 +31,11 @@ Finite-element fracture mechanics framework built in **Abaqus** (`C3D8H` Yeoh hy
 .
 ├── report.pdf                  # Compiled internship report
 ├── report.tex                  # LaTeX source
+├── abaqus_inputs/              # Full Abaqus FEA input decks (.inp)
+│   ├── K200K.inp               # Cohesive zone baseline (K = 200,000 MPa/mm)
+│   ├── K200K_Strain.inp        # Strain-extraction variant
+│   ├── K_study/                # Stiffness sweep decks (K50K, K100K, K150K, K1000K, K10KK)
+│   └── crack/                  # Pre-crack input deck (crack.inp) + node/element sets
 ├── src/
 │   └── analyze_czm.py          # Reproducible verification & summary-panel generator
 ├── csvfiles/                   # Extracted Abaqus & experimental stress-strain / RF-U datasets
@@ -39,7 +44,7 @@ Finite-element fracture mechanics framework built in **Abaqus** (`C3D8H` Yeoh hy
 │   ├── Crack/                  # Pre-crack failure trajectories
 │   └── ExperimentalData/       # Uniaxial tensile baseline
 ├── imagefiles/                 # Abaqus contour screenshots and diagnostic plots
-└── pythonfiles/                # Crack post-processing notebook
+└── pythonfiles/                # Analytical Yeoh solver, post-failure, strain-energy & crack notebooks
 ```
 
 ## Authors
