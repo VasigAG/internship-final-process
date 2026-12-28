@@ -1,0 +1,18 @@
+Mean Percentage Error   : 13.23%
+Median Percentage Error : 7.04%
+Maximum Percentage Error: 36.82%
+Minimum Percentage Error: 0.36%
+For PLain Error Yeoh model best mesh size 0.125
+
+10% area crack failure stress = 17.925900 MPa
+10% area crack failure strain = 4.863032
+Experimental maximum stress = 23.388325 MPa
+Experimental strain at maximum stress = 6.032845
+
+[25/07/26, 8:26:21 PM] Vasig: If we can model and predict the correct K for a particular set of surrounding material parameters, the entire process of cohesive zone modelling can be sped up (as finding the K was the bottleneck for us which led to convergence issue -- until we found the paper which gave us a order of magnitude idea of the expected K)
+[25/07/26, 8:27:47 PM] Vasig: But nevertheless the fact stays that K doesn't matter as the max deviation is 1%
+
+Max stress, corresponding strain experimental: 23.38832502,6.032844925
+Max stress, corresponding strain simulated: 23.3945 5.815928035322297
+K200K 
+

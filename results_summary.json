@@ -1,0 +1,22 @@
+{
+  "k_stiffness_scaling": {
+    "log_log_slope": -1.015807988541949,
+    "r_squared": 0.9994024915074996,
+    "k_range_mpa_per_mm": [
+      0.969,
+      200000.0
+    ],
+    "min_norm_error_pct": 0.0032
+  },
+  "mesh_sensitivity_max_pct_diff": {
+    "1.00 mm": 0.3278355491578605,
+    "1.25 mm": 0.1373334411006827,
+    "1.50 mm": 0.08702868616309974,
+    "2.00 mm": 0.2983378499157792
+  },
+  "yeoh_1d_vs_3d_intact_rmse_mpa": 3.937225193070844e-06,
+  "experimental_peak_stress_mpa": 23.38832502,
+  "experimental_peak_strain": 6.032844925000001,
+  "crack_10pct_peak_stress_mpa": 41.0285,
+  "crack_10pct_peak_strain": 8.993428421
+}

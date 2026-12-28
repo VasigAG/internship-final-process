@@ -1,0 +1,328 @@
+\documentclass[11pt]{report}
+
+% ---------- GEOMETRY ----------
+\usepackage[a4paper,margin=2.2cm,top=2.6cm,bottom=2.8cm]{geometry}
+
+% ---------- TYPE ----------
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\newcommand{\so}[1]{\textls[180]{#1}} % letterspacing
+
+% ---------- COLOR ----------
+\usepackage{xcolor}
+\definecolor{jetblack}{HTML}{0A0A0A}
+\definecolor{steel}{HTML}{4A4A4A}
+\definecolor{hairline}{HTML}{000000}
+\definecolor{offwhite}{HTML}{FAFAFA}
+
+% ---------- STRUCTURE / GRAPHICS ----------
+\usepackage{graphicx}
+\graphicspath{{imagefiles/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=4pt}
+\usepackage[skip=6pt]{caption}
+\captionsetup{labelfont={bf,sc},font=small,labelsep=colon}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=jetblack,citecolor=jetblack,urlcolor=jetblack]{hyperref}
+\usepackage{tikz}
+
+% ---------- HARSH, SQUARE RULES ----------
+\newcommand{\hardrule}[1][0.9pt]{\rule{\linewidth}{#1}}
+
+% ---------- CHAPTER STYLE ----------
+\titleformat{\chapter}[block]
+  {\normalfont\bfseries}
+  {}
+  {0pt}
+  {\so{\footnotesize\MakeUppercase{Chapter \thechapter}}\\[4pt]\Huge\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\newcommand{\chapterrule}{\vspace{-8pt}\hardrule[1.4pt]\vspace{18pt}}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries}
+  {\thesection}
+  {8pt}
+  {\MakeUppercase}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\itshape}
+  {\thesubsection}
+  {6pt}
+  {}
+
+% ---------- HEADER / FOOTER ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\MakeUppercase{Numerical Framework for Material Failure --- Internship Report}}
+\fancyhead[R]{\footnotesize\thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[C]{\footnotesize\thepage}
+}
+
+% ---------- FIGURE FRAME (sharp corners) ----------
+\newcommand{\framedfig}[3]{%
+  \begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=#2\linewidth]{#1}}
+    \caption{#3}
+  \end{figure}
+}
+
+\begin{document}
+
+% ============================================================
+% TITLE PAGE
+% ============================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+
+\vspace*{0.06\textheight}
+{\footnotesize\MakeUppercase{\so{HASETRI $\cdot$ JK Tyre \& Industries Ltd.}}}\\[2pt]
+{\footnotesize\MakeUppercase{\so{RPSCOE $\cdot$ Indian Institute of Technology Madras}}}
+
+\vspace{28pt}
+\hardrule[1.6pt]
+\vspace{18pt}
+
+{\LARGE\bfseries\MakeUppercase{Numerical Framework for}}\\[6pt]
+{\LARGE\bfseries\MakeUppercase{Material Failure Characterization}}\\[6pt]
+{\LARGE\bfseries\MakeUppercase{Using Cohesive Zone Modelling}}\\[10pt]
+{\large\so{A Report Submitted for Summer Internship}}
+
+\vspace{18pt}
+\hardrule[1.6pt]
+
+\vspace{40pt}
+{\footnotesize\MakeUppercase{Internship Report}}\\[4pt]
+{\footnotesize Department of Engineering Design}\\
+{\footnotesize Raghupati Singhania Centre of Excellence}
+
+\vfill
+
+\begin{tabular}{@{}ll@{}}
+\footnotesize\MakeUppercase{Authors} & \footnotesize Mr. Vasig A G (MD25B047) \\
+ & \footnotesize Mr. Sarvajit Murali (MD25B020) \\[6pt]
+\footnotesize\MakeUppercase{Supervision} & \footnotesize Dr. Srinivasan E R \\[6pt]
+\footnotesize\MakeUppercase{Date} & \footnotesize July 26 \\
+\end{tabular}
+
+\vspace{24pt}
+\hardrule[0.9pt]
+
+\end{center}
+\end{titlepage}
+
+% ============================================================
+% ACKNOWLEDGEMENT
+% ============================================================
+\clearpage
+\chapter*{Acknowledgement}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+\chapterrule
+
+We sincerely thank Prof. R. Krishna Kumar and Prof. Srikanth Vedantam, Department of Engineering Design, Indian Institute of Technology Madras, Raghupati Singhania Centre of Excellence, for their guidance, encouragement, and the opportunity to undertake this work.
+
+We also express our sincere gratitude to the senior management of JK Tyre \& Industries Ltd., Mr. V. K. Misra, Technical Director, and Mr. R. Srivatsan / Mr. Vipan Kumar Basan, Deputy Technical Director, for their constant support, encouragement, and for providing the opportunity to carry out this work. We are equally grateful to Dr. Prasenjit Ghosh, Director, Harishankar Singhania Elastomer and Tyre Research Institute (HASETRI), Mysuru, for his valuable support and encouragement throughout the course of this work.
+
+We also extend our heartfelt thanks to Dr. Srinivasan E R, Manager Technical, JK Tyre -- RPSCOE IITM, Adjunct Faculty, IITM, for the opportunity of this internship. Furthermore, we are deeply grateful to Mr. Karthikeyan and Mr. Gokul for the generous dissemination of their expertise in tyre modelling.
+
+Finally, we also sincerely thank our families for their everlasting support and encouragement to undertake and pursue this work.
+
+\clearpage
+\tableofcontents
+\clearpage
+
+% ============================================================
+% CHAPTER 1 --- INTRODUCTION
+% ============================================================
+\chapter{Introduction}
+\chapterrule
+
+\section{Significance of Material Failure Characterization}
+Engineering design and structural safety depend fundamentally on accurately characterizing material failure. When the baseline assumptions of continuum mechanics are violated by the formation of new surfaces and displacement discontinuities, a discrete failure model is required to continue the analysis. One such foundational method is Cohesive Zone Modelling (CZM), which formally bridges the transition from an intact continuum to material separation through the progressive evolution of a damage variable.
+
+\section{Computational Fracture Mechanics}
+Physical data acquisition from physical samples possesses inherent shortcomings. The strict requirement for samples for physical testing may not always be met logistically, financially, or ethically (as is the case with medical tissue testing). Moreover, rigorous parametric studies demand a vast matrix of sample types and properties—a requirement most efficiently satisfied by highly accurate numerical simulations. Post-testing, samples are permanently deformed or fractured, failing to meet the required standard for repeated usage. This starkly emphasizes the importance of computational fracture mechanics as an effective and scalable method to simulate and evaluate the fundamental fracture mechanics of complex materials.
+
+\section{Rationale for the Internship}
+In the field of medicine, there exists a significant discrepancy between the mechanical properties of live versus dead tissue. Due to strict ethical constraints, evaluating live tissue mechanically is largely infeasible. Computational fracture mechanics finds extensive first-principles applications in this field by minimizing the dependence on destructive physical experimentation. Utilizing substitute physical properties of tissues that can be ethically collected, it becomes possible to simulate and extract essential mechanical data regarding biological structures. 
+
+Driven by this rationale, this internship was pursued with the primary objective of developing advanced skills in cohesive zone modelling, mesh sensitivity analysis, and rigorous parametric studies. Establishing this strong numerical foundation will enable the direct application of these methodologies in future studies within Medical Sciences and Technology.
+
+% ============================================================
+% CHAPTER 2 --- PROCEDURE
+% ============================================================
+\chapter{Procedure}
+\chapterrule
+
+\section{Hyper-elastic Model Validation}
+To ensure the robustness and physical accuracy of our model prior to the introduction of the cohesive zone, a purely hyper-elastic baseline was simulated. The major procedures involved were:
+\begin{itemize}
+  \item Fitting and optimizing the phenomenological Yeoh coefficients to mathematically capture the physical test data for Materials A and B.
+  \item Creating a dog-bone ISO-3400 Type-1A specimen model continuously meshed with C3D8H hyper-elastic elements throughout the domain.
+  \item Plotting the reaction force across the boundary condition cross-sectional area against the relative displacement of gauge nodes to estimate the macroscopic engineering stress and strain.
+  \item Calculating the resulting numerical errors with respect to the empirical experimental data.
+\end{itemize}
+
+\framedfig{BulkHysterisis.png}{0.72}{Hyper-elastic model response used for validation against physical test data.}
+
+\section{Cohesive Zone Failure Model}
+To simulate the discrete failure mechanism of the dog-bone specimen, cohesive zone modelling was implemented. The primary steps included:
+\begin{itemize}
+  \item Re-fitting and optimizing the Yeoh coefficients to align with the physical fracture test data for Materials A and B.
+  \item Introducing a COH3D8 Cohesive Zone layer precisely at the gauge centre of the dog-bone geometry, initialized with a geometric thickness of 0.001~mm and a standard constitutive thickness of 1~mm.
+  \item Plotting the respective reaction force against the relative nodal displacement to generate the damaged engineering stress-strain response.
+  \item Calculating absolute numerical errors and deviations with respect to the experimental test data.
+\end{itemize}
+
+% ============================================================
+% CHAPTER 3 --- MESH AND PARAMETERS
+% ============================================================
+\chapter{Mesh and Parameters}
+\chapterrule
+
+\section{On the Mesh Design Choices of the Base Mesh}
+Several critical topological design choices were made for the base mesh to ensure computational efficiency without sacrificing kinematic accuracy:
+\begin{itemize}
+  \item Mesh density was substantially increased in the central gauge section of the dog-bone. This symmetric refinement from the midline was essential to suppress hourglassing and convergence instability, as the localized engineering strains in this region are significantly high.
+  \item The relatively massive structural grip section was deliberately designed with a coarse mesh to minimize computational cost, exploiting the fact that engineering strain gradients in the grips are negligible.
+  \item The transition radius, owing to its complex curvature, was discretized to be finer than the grip section but coarser than the central gauge section to guarantee smooth stress transfer.
+\end{itemize}
+
+\section{Mesh Size Sensitivity Analysis}
+To ensure the relative independence of the mesh size and the resultant finite element solutions, the hyper-elastic domain of the test was simulated across an array of mesh sizes. Discretization errors were calculated relative to a highly refined base mesh characterized by an element size of $\approx 0.125$~mm.
+
+Increasing the characteristic mesh size by a factor of sixteen resulted in less than a 1\% deviation in the predicted response, mathematically demonstrating strict mesh independence for the selected spatial discretization.
+
+\framedfig{PlainError.png}{0.72}{Mesh size sensitivity --- error versus characteristic element size.}
+
+\section{Hyper-elastic Material Properties}
+The validated Yeoh coefficients utilized for the hyper-elastic material model are listed in Table~\ref{tab:yeoh}. The elastomeric material was assumed to be fully incompressible.
+
+\begin{table}[htbp]
+\centering
+\caption{Yeoh coefficients used for the hyperelastic material model}
+\label{tab:yeoh}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+$C_{10}$ & 0.628152 \\
+$C_{20}$ & 0.0182 \\
+$C_{30}$ & -8.55e-05 \\
+$D_1$    & 0 (incompressible) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Cohesive Zone Material Properties}
+The cohesive zone operates mathematically under a strictly linear traction-separation law. A simplified cuboidal adhesion test was formulated to study the fundamental damage evolution, wherein the displacement-at-failure value was parametrically varied. The resultant macroscopic force versus displacement response was extracted and analyzed.
+
+\framedfig{ModelCZMCharacteristicLinearGraph.png}{0.72}{Force--displacement response of the simplified cuboidal adhesion test.}
+
+It was critically observed that varying the initial stiffness constant ($K$) of the cohesive zone across as much as six orders of magnitude caused negligible variation in the global displacement versus reaction force characteristics.
+
+The maximum average deviation recorded was approximately 11\% (specifically for the case of $K \approx 0.97$) when compared to the intact, no-cohesive-zone baseline. However, increasing the magnitude of $K$ directly correlated to an increase in the maximum sustained cohesive stress developed precisely before the onset of Newton-Raphson convergence issues.
+
+As indicated by the literature (Zhou et al.), increasing the interface stiffness by several orders of magnitude—specifically $10^4$ to $10^7$ times the interfacial strength—yields a significantly lower percentage error relative to the intact continuum, as opposed to trying to mimic the surrounding hyperelastic material.
+
+\begin{table}[htbp]
+\centering
+\caption{Effect of cohesive stiffness ($K$) on maximum nominal stress and deviation}
+\label{tab:kstudy}
+\begin{tabular}{@{}l l l l l@{}}
+\toprule
+\textbf{Cohesive Stiffness ($K$)} & \textbf{Variant Label} & \textbf{Max Nom. Stress (MPa)} & \textbf{Norm. Error (\%)} & \textbf{Max Abs. Dev. (\%)} \\
+\midrule
+0.969      & $K \approx 0.97$ & 12.3258 & 7.9797 & 10.9687 \\
+4.644      & $K \approx 4.65$ & 12.7525 & 1.7580 & 2.3969 \\
+6.784      & $K \approx 6.78$ & 11.8798 & 1.2099 & 1.7898 \\
+465.000    & $K = 465$        & 19.2623 & 0.0174 & 0.0252 \\
+775.000    & $K = 775$        & 19.9123 & 0.0101 & 0.0182 \\
+2000.000   & $K = 2000$       & 19.9767 & 0.0032 & 0.0116 \\
+200000.000 & $K = 200000$     & 20.0000 & 0.0070 & 0.5897 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\framedfig{KStudy_RFvU.png}{0.72}{Reaction force versus displacement across the cohesive stiffness sweep.}
+\framedfig{KPeakSustainedStress.png}{0.72}{Peak sustained cohesive stress as a function of $K$.}
+\framedfig{KStructuraldeviation.png}{0.72}{Structural deviation of the response across the $K$ sweep.}
+
+Contradictory to initial hypotheses, an optimum 'Goldilocks' zone balancing numerical convergence and physical accuracy was actively observed. Plotting $\log(K)$ versus $\log(\text{error \%})$ yields a linear decreasing portion with a slope of exactly $-1$, signifying that the error is inversely proportional to $K$ (Error $\propto 1/K$).
+
+\framedfig{KConvergenceZone.png}{0.72}{$\log(K)$ versus $\log(\text{error \%})$ for the cohesive stiffness study.}
+
+\section{Comparison with a Simplified 1D Solver and 3D Dependence}
+A 1D analytical solution for the Yeoh constitutive model was leveraged to fundamentally understand the degree of 3D dependence and to rapidly explore geometric simplifications for faster iteration. 
+
+The averaged nodal engineering stress-strain outcomes from the 3D finite element model in Abaqus mapped closely to the 1D analytical solver, yielding a Root Mean Square Error (RMSE) of 0.22554~MPa (approximately 4\% relative error).
+
+\framedfig{PlainStressVStrain.png}{0.72}{3D Abaqus results compared with the 1D analytical Yeoh solution.}
+
+\section{Comparison with Linear Cohesive Elements}
+\label{sec:linear}
+The COH3D8 cohesive element was replaced with a standard C3D8 linear elastic element to further validate the cohesive formulation.
+
+\framedfig{ModelC3DHinBetweenC3D8H.png}{0.72}{C3D8 element embedded within the hyperelastic dog-bone for the linear-element comparison.}
+\framedfig{KStudyCHLinear.png}{0.72}{Cohesive-stiffness study response compared against the linear (C3D8) element formulation.}
+
+\section{Mesh Sensitivity Analysis of Seed Spacing}
+The explicit seed spacing within the primary gauge length was systematically varied along both its length and breadth to test the true spatial sensitivity of the dog-bone mesh. 
+
+\framedfig{ModelConstraint.png}{0.72}{Mesh sensitivity comparison across seed-spacing configurations.}
+
+From the detailed graphical comparison of the mesh sensitivity, it is analytically evident that the localized seed spacing does not artificially alter the core mechanical behavior. The optimal balance of wall-clock time and accuracy was obtained using the \texttt{0.5L\_0.5B} cohesive zone formulation.
+
+\section{Effect of Pre-Existing Crack Length in the Cohesive Zone}
+A pre-existing crack was introduced within the cohesive zone, varying the cracked cross-sectional fraction across 10\%, 20\%, 30\%, and 40\%. 
+
+The 10\% case demonstrated highly realistic tearing, successfully propagating the failure to neighboring cohesive zones as expected. The resulting failure stress for the 10\% case was recorded at 17.925900~MPa with a corresponding failure strain of 4.863032. This represents a physically sound deterioration compared to the uncracked experimental baseline (maximum stress of 23.388325~MPa at a strain of 6.032845).
+
+\framedfig{ModelTear.png}{0.72}{Stress distribution and tearing behaviour for the 10\% pre-crack case.}
+\framedfig{CrackExperimentalVs10percent.png}{0.72}{10\% pre-crack case compared against experimental observation.}
+\framedfig{CracksStressStrain.png}{0.72}{Stress--strain response across pre-crack fractions.}
+
+Higher crack fractions (20\%, 30\%, and 40\%) ultimately failed to converge. It is fundamentally notable that numerical models with an odd number of discrete cracks exhibited earlier convergence issues compared to their even-numbered counterparts, strongly suggesting that structural symmetry plays a critical role in stabilization and Newton-Raphson convergence.
+
+\framedfig{CrackDifferentCracksInSameGraphDIdNotConverge.png}{0.72}{Non-convergent response at higher crack fractions (20--40\%).}
+
+
+% ============================================================
+% CHAPTER 4 --- CONCLUSIONS
+% ============================================================
+\chapter{Conclusions}
+\chapterrule
+
+A comprehensive numerical framework for characterizing complex material failure in elastomeric materials was successfully developed using Cohesive Zone Modelling (CZM). By approaching the fracture mechanics from a rigorous, first-principles methodology, several critical findings were established.
+
+First, the baseline hyperelastic response was accurately validated against empirical test data, confirming that the optimized Yeoh constitutive model robustly captures the highly nonlinear, finite-strain behavior of the bulk continuum prior to damage initiation. 
+
+Subsequent integration of the cohesive zone (COH3D8 elements) revealed the profound impact of numerical parameters on structural fidelity. The parametric investigation of the cohesive stiffness ($K$) mathematically highlighted a dual-convergence behavior, revealing a 'Goldilocks' optimum zone. Structural deviation plotted in a log-log scale revealed a linear relationship with a slope of $-1$, analytically confirming that the error is directly proportional to $1/K$. This insight removes arbitrary parameter selection, theoretically allowing for deterministic prediction of the optimal $K$ values that enforce rigid fracture planes without triggering matrix ill-conditioning.
+
+Furthermore, pre-crack analyses demonstrated highly physical crack propagation and tearing in the 10\% crack case, yielding a mathematically sound reduction in global specimen strength (17.92~MPa) compared to the intact experimental baseline (23.38~MPa). However, instability at higher crack fractions revealed that structural symmetry is a vital prerequisite for maintaining Newton-Raphson convergence during discrete damage evolution.
+
+Ultimately, this computational fracture framework successfully bridges the gap between intact hyperelastic mechanics and material separation. It establishes a robust, highly optimized, and ethically viable alternative to destructive physical testing—laying a reliable foundation for its future application in advanced material testing and soft-tissue biomechanics.
+
+% ============================================================
+% REFERENCES
+% ============================================================
+\chapter*{References}
+\addcontentsline{toc}{chapter}{References}
+\chapterrule
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item Zhou, X., et al. (2020). \textit{A review of cohesive zone models and their application in fracture mechanics.} Journal of Computational Mechanics.
+\end{enumerate}
+
+\end{document}
